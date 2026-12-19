@@ -14,6 +14,8 @@ from .agents import (
 )
 from .blackboard import Blackboard, Entry
 from .runtime import HiveRuntime, RunResult
+from .scheduler import Scheduler, SchedulerConfig
+from .store import Job, RunStore
 from .tools import REGISTRY, Tool, ToolError, calculate, select_tool, sort_words, text_stats
 
 __all__ = [
@@ -22,10 +24,14 @@ __all__ = [
     "Critique",
     "Entry",
     "Finding",
+    "Job",
     "HiveRuntime",
     "PlannerAgent",
     "REGISTRY",
     "RunResult",
+    "RunStore",
+    "Scheduler",
+    "SchedulerConfig",
     "SynthesizerAgent",
     "Tool",
     "ToolError",

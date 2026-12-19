@@ -55,6 +55,45 @@ Answer:
 - book a flight to Oslo -> failed: no tool matched this step (none)
 ```
 
+## Autonomy: queue and scheduler
+
+The runtime is stateless on its own. Two pieces make it autonomous: a SQLite
+store for run history and a queue, and a scheduler that drains that queue.
+
+```bash
+# queue work, highest priority first
+python -m hive enqueue "compute 2 ** 16" --priority 5
+python -m hive enqueue "count the words in 'alpha beta gamma'"
+
+# work through the queue, then stop
+python -m hive serve --max-jobs 10 --interval 1
+
+# inspect what happened
+python -m hive queue
+python -m hive history --limit 5
+python -m hive show <run-id>
+```
+
+Every run is written to `hive.db`: the task, the answer, each finding with its
+tool and confidence, and the full trace. Reopening the database in a later
+process returns the same history, which is what makes the loop worth running
+unattended.
+
+The scheduler claims the highest-priority pending job atomically, retries a
+failure up to `max_attempts`, parks it as failed after that, and backs off from
+2s to 60s while the queue is empty instead of spinning. A job that crashes the
+runtime does not kill the loop, and `requeue_stale()` returns work interrupted by
+a restart to the queue.
+
+| Command | Purpose |
+| --- | --- |
+| `hive "task"` | Run one task (same as `hive run`) |
+| `hive run "task" --trace` | Run with a phase-by-phase trace |
+| `hive enqueue "task" --priority N` | Add work to the queue |
+| `hive serve --max-jobs N` | Drain the queue autonomously |
+| `hive queue` | Show queue depth and jobs |
+| `hive history` / `hive show ID` | Inspect stored runs |
+
 ## How a run works
 
 ```text
@@ -91,6 +130,8 @@ Answer:
 | `hive/agents.py` | `PlannerAgent`, `WorkerAgent`, `CriticAgent`, `SynthesizerAgent` |
 | `hive/tools.py` | Deterministic tools: arithmetic, text statistics, alphabetical sort |
 | `hive/runtime.py` | Wires the agents together, records the trace, returns a `RunResult` |
+| `hive/store.py` | SQLite persistence for runs, findings, trace, and the task queue |
+| `hive/scheduler.py` | Autonomous loop with retries and idle backoff |
 | `hive/cli.py` | Command line interface |
 
 Arithmetic is evaluated with a whitelisted `ast` walker, so expressions like
@@ -124,8 +165,9 @@ Register it before a run and `"shout 'hello'"` becomes a routable step.
 python -m unittest discover -s tests -t .
 ```
 
-30 tests cover the blackboard (including concurrent writers), the tools, the
-critic, and full end-to-end runs. CI runs the suite on Python 3.10 through 3.13.
+52 tests cover the blackboard (including concurrent writers), the tools, the
+critic, the SQLite store, the scheduler's retry and backoff behavior, and full
+end-to-end runs. CI runs the suite on Python 3.10 through 3.13.
 
 ## Status and honest limits
 
@@ -136,5 +178,8 @@ inventing an answer. There is no persistence, no network layer, and no
 model-provider integration yet; the extension points are deliberately small.
 
 Planned next: a pluggable agent backend so a model can sit behind `WorkerAgent`,
-durable blackboard snapshots, and a `--replay` flag that re-runs a recorded
-trace for regression testing.
+and a `--replay` flag that re-runs a recorded trace for regression testing.
+
+The queue is a single SQLite file, so it coordinates threads and processes on
+one machine but is not a distributed queue. That is a deliberate trade: no broker
+to run, and the failure modes stay visible.
