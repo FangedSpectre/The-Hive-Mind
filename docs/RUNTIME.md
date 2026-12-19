@@ -94,6 +94,22 @@ a restart to the queue.
 | `hive queue` | Show queue depth and jobs |
 | `hive history` / `hive show ID` | Inspect stored runs |
 
+## Chat relay bot
+
+`bots/discord_relay.py` watches the same database the scheduler writes and
+announces finished runs in Discord or Slack. It needs a webhook URL, not a bot
+token, so there is no gateway connection and no privileged credentials.
+
+```bash
+python bots/discord_relay.py --webhook https://discord.com/api/webhooks/... --once
+python bots/discord_relay.py --webhook https://hooks.slack.com/... --format slack
+```
+
+A cursor file records the last announced run, so restarting the relay does not
+re-post history. Discord payloads set `allowed_mentions` to empty, so a task that
+happens to contain `@everyone` cannot ping a channel. Messages are truncated
+before they hit a provider's length limit.
+
 ## How a run works
 
 ```text
@@ -133,6 +149,7 @@ a restart to the queue.
 | `hive/store.py` | SQLite persistence for runs, findings, trace, and the task queue |
 | `hive/scheduler.py` | Autonomous loop with retries and idle backoff |
 | `hive/cli.py` | Command line interface |
+| `bots/discord_relay.py` | Webhook relay that posts finished runs to Discord or Slack |
 
 Arithmetic is evaluated with a whitelisted `ast` walker, so expressions like
 `__import__('os').system(...)` are rejected instead of executed.
@@ -165,9 +182,9 @@ Register it before a run and `"shout 'hello'"` becomes a routable step.
 python -m unittest discover -s tests -t .
 ```
 
-52 tests cover the blackboard (including concurrent writers), the tools, the
-critic, the SQLite store, the scheduler's retry and backoff behavior, and full
-end-to-end runs. CI runs the suite on Python 3.10 through 3.13.
+66 tests cover the blackboard (including concurrent writers), the tools, the
+critic, the SQLite store, the scheduler's retry and backoff behavior, the webhook
+relay against a real local HTTP server, and full end-to-end runs. CI runs the suite on Python 3.10 through 3.13.
 
 ## Status and honest limits
 
