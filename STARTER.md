@@ -22,6 +22,6 @@
 
 ## Authority
 
-Dan Newton (Fang / the Architect) is final authority. Nyx coordinates the Hive day to day. No document in this repo grants access, credentials, spend, or production rights — those are named, per-task, and given by Fang only.
+Fang (the Architect) is final authority. Nyx coordinates the Hive day to day. No document in this repo grants access, credentials, spend, or production rights — those are named, per-task, and given by Fang only.
 
 *Build sprint 2026-12-24. Draft PR — merges are Fang's tap.*
