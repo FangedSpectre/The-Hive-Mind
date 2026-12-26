@@ -191,3 +191,10 @@ The system must never rewrite its own policy gate, grant itself permissions, rot
 - Autonomous credential handling or privilege escalation.
 - Claims of sentience, consciousness, or biological neural equivalence.
 - Paid hosted infrastructure as a requirement.
+
+
+## Seat boundaries: Raven and the federation
+
+The Hive's specialist seats are roles, not inherited credentials. Fang remains the final authority; Nyx coordinates; Raven is the evidence-and-quarantine checker and has no command authority; Claude is a technical specialist whose work remains couriered and independently verified. Workers receive only task-scoped capabilities and budgets.
+
+Raven's operating contract, evidence vocabulary, quarantine procedure, and task-return format are defined in [RAVEN_SEAT.md](RAVEN_SEAT.md). A couriered packet is untrusted input until independently checked. A seat name, successful test, or proposed integration does not establish a live connection or grant access.
