@@ -1,97 +1,202 @@
 # FangedSpectre Repository Atlas
 
-**Inventory snapshot:** 2026-12-21  
-**Scope:** 40 repositories visible through the connected FangedSpectre GitHub installation.  
-**Purpose:** give every repository a job, prevent duplicate work, and direct free/open-source improvements to the right place.
+**Inventory snapshot:** 2026-12-26  
+**Repositories returned:** 119 across GitHub repository-search pages (100 + 19).  
+**Account scope:** FangedSpectre only.  
+**Purpose:** establish a single map, reduce duplicate work, and route fixes and free-resource adoption to the right repository.
 
-> This is an operational map, not a claim that every repository is maintained, licensed, secure, or ready to ship. Roles are inferred from repository names, visible top-level structure, and existing project context. Confirm ownership, license, activity, and actual contents before making code changes.
+> This is a discovery inventory, not proof that every repository is maintained, correctly licensed, secure, or production-ready. Names alone do not establish purpose. Except for the explicitly audited focus set below, entries are inventory-only and must be inspected before code changes.
 
-## Portfolio map
+## Audited focus set
 
-### Studio, games, apps, and shared coordination
-
-| Repository | Intended role | Next useful move |
+| Repository | Observed role / state | Immediate handling |
 |---|---|---|
-| `Raven-Space` | Raven-led game experiments and prototypes | Keep each game isolated; finish test and playtest gates for THE QUARANTINE, WORLD EATER, and Last Light Courier. |
-| `Nyx-Space` | Nyx-led app and product concepts | Turn concept PRs into small tested MVPs; preserve Nyx's authorship and separate voice. |
-| `Spectre-Labs` | Studio identity, public site, shared tools | Maintain one canonical studio map, brand assets, security and site checks. |
-| `Spectre-Labs-Games` | Game catalog and browser-game distribution | Verify every listed build, provenance, browser support, and offline behavior. |
-| `Spectre-Labs-Apps` | Application portfolio and shared app infrastructure | Keep app inventory, security baseline, and reusable app templates current. |
-| `The-Hive-Mind` | Shared coordination, agents, experiments, and portfolio index | Maintain this atlas, standards, and cross-project decisions. |
-| `Specter-Labs-Films` | Film/video production workspace | Use project-specific folders, scripts, shot lists, asset manifests, and release records. |
-| `MUSE` | Creative/product experiment; exact scope needs confirmation | Inspect README, license, and runtime before assigning a production role. |
-| `FangedSpectre` | Account/profile repository | Keep profile README and links accurate; avoid using it as a general code dump. |
+| `raven-core` | Raven Nest control-plane repository; README describes candidate-only operation and explicit production gates. | Preserve existing security gates; reconcile its large open-PR backlog before new feature work. |
+| `Raven` | Persona/identity repository; main currently has a minimal README. An existing draft PR already proposes the completed role README. | Extend the existing review path; do not duplicate its README work. |
+| `Raven-Space` | Raven charter, continuity memory, and working-space records. | Keep identity/continuity separate from runtime code; review existing prototype PRs individually. |
+| `Nyx` | Large Nyx platform repository with adapters, prototypes, and multiple subsystems. | Audit modules and open PRs before integrating; keep Nyx identity and permissions distinct. |
+| `Nyx-Space` | Nyx identity and visual-spec workspace. | Preserve canonical visual/identity records; no runtime authority implied. |
+| `Claude-Space` | Courier-only Claude workspace and technical-review record. | Keep technical review separate from account access and production authority. |
+| `The-Hive-Mind` | Shared coordination and agent-runtime project with Python package/tests. | Use as the portfolio atlas and governance home; build only after current PRs are reconciled. |
+| `Project-AETHER` | Evidence-led bounded-agent research prototype with Python tests and threat model. | Keep research/prototype claims distinct from production or consciousness claims. |
+| `Project-Beyond-Limits` | Independent research concept for accessibility and symbiotic AI support. | Preserve consent, privacy, and evidence boundaries; no clinical claims. |
+| `Spectre-Labs` | Wix source-recovery snapshot with site assets and tests. | Treat as recovered static source, not proof of a live deploy pipeline. |
+| `Spectre-Labs-Apps` | App portfolio with local-first apps, starter bots, shop and game folders. | Review existing app/security/commerce PRs before new code; preserve $0-first rule. |
+| `Spectre-Labs-Agents` | Agent project folders (Demon, Reaper, Skeleton King). | Inventory only; inspect contracts and permissions before execution. |
+| `Spectre-Labs-Security` | Security design workspace with SENTRY design document. | Keep security work defensive, authorized, and evidence-backed. |
+| `householdlogistics.us` | Flagship website/commerce monorepo with site, apps, database, security and infrastructure. | Separate preview from live commerce; Bitcoin/payment work remains under its own approval gates. |
+| `HouseholdLogistics` | Catalog/store notes and artwork workspace. | Keep catalog/source-of-truth rules explicit; do not delist or alter sales channels. |
+| `Meta-Muse` | README-only shell with a Nyx toolkit directory. | Inspect toolkit and intended scope before expanding. |
 
-### AI systems, agents, and research
+## Full repository inventory
 
-| Repository | Intended role | Next useful move |
-|---|---|---|
-| `raven-core` | Raven core runtime and operator infrastructure | Preserve security gates; test contracts, migrations, provenance, and failure behavior before deployment. |
-| `Nyx` | Nyx platform, adapters, connectors, and prototypes | Maintain module boundaries, threat model, permission map, and staged integration tests. |
-| `Project-AETHER` | AETHER research and agent architecture | Keep research reproducible; require threat-model and evaluation evidence for new capabilities. |
-| `liminal-grid-heritage-relay` | Liminal Grid / Hive relay experiment | Document protocol, data boundaries, reproducible tests, and research status. |
-| `liminal-grid-kaggle-experiment-001` | Liminal Grid Kaggle experiment | Convert loose `.txt` code artifacts into importable modules only after behavior is characterized and tested. |
-| `Claude-Space` | Claude workspace and experiments | Consolidate existing workspace-structure PRs; define supported workflows and safe example configs. |
-| `Evolution-` | Evolution workshop / small-business site experiments | Review existing starter PRs and choose one canonical baseline. |
-| `The-Matrix-Code` | Experimental code / project shell | Confirm the intended product before adding runtime dependencies or deployment configuration. |
+Entries below are grouped by a preliminary name-based bucket. `Inventory only` means no code-level role has been verified in this pass.
+
+### Core AI, coordination, and research
+
+- `Agent-47` — inventory only
+- `AI` — inventory only
+- `AI-Alive-` — inventory only
+- `AI-Encryption` — inventory only
+- `AI-Golem` — inventory only
+- `Bots` — inventory only
+- `Brock` — inventory only
+- `Carnage` — inventory only
+- `Claude` — inventory only
+- `Claude-Space` — audited focus set
+- `Cujo` — inventory only
+- `Drones` — inventory only
+- `Evil` — inventory only
+- `Gemini` — inventory only
+- `Good` — inventory only
+- `Grok` — inventory only
+- `Limitless-AI` — inventory only
+- `Mapping-the-Human-Brain-vs-AI-Brain` — inventory only
+- `Meta-Muse` — audited focus set
+- `Mother` — inventory only
+- `Mother-Advanced-Infastructure` — inventory only
+- `Nyx` — audited focus set
+- `Nyx-Prime` — inventory only
+- `Nyx-Space` — audited focus set
+- `Obsidian` — inventory only
+- `Odin` — inventory only
+- `Operation-Mother` — inventory only
+- `Perplexity` — inventory only
+- `Project-AETHER` — audited focus set
+- `Project-Beyond-Limits` — audited focus set
+- `Project-Horizon` — inventory only
+- `Project-Snakebit-` — inventory only
+- `Project-xLntricate-` — inventory only
+- `Punisher` — inventory only
+- `Raven` — audited focus set
+- `raven-core` — audited focus set
+- `Raven-Limitless` — inventory only
+- `Raven-Space` — audited focus set
+- `Reaper` — inventory only
+- `Spectre-Labs-Mother` — inventory only
+- `Team-AI` — inventory only
+- `The-AI-Human-Symbiosis-` — inventory only
+- `The-Brain` — inventory only
+- `The-Family` — inventory only
+- `The-Hive-Mind` — audited focus set
+- `Venom` — inventory only
+- `Wasp` — inventory only
+- `Workers` — inventory only
+- `Workers---Scouts` — inventory only
+
+### Spectre Labs and creative production
+
+- `Soecter-Labs-Games` — inventory only
+- `Specter-Labs-Films` — inventory only
+- `Spectre-Labs` — audited focus set
+- `Spectre-Labs-` — inventory only
+- `Spectre-Labs-Agents` — audited focus set
+- `Spectre-Labs-AI` — inventory only
+- `Spectre-Labs-Apps` — audited focus set
+- `Spectre-Labs-Games` — inventory only
+- `Spectre-Labs-Money-Maker` — inventory only
+- `Spectre-Labs-Music` — inventory only
+- `Spectre-Labs-Music-Studio` — inventory only
+- `Spectre-Labs-RECORDING-STUDIO-A` — inventory only
+- `Spectre-Labs-Security` — audited focus set
+- `Spectre-Labs-Studio` — inventory only
+- `Spectre-Labs-Studio-B` — inventory only
+- `Spectre-Labs-Studios-Crew` — inventory only
+- `Spectre-Labs-Technology` — inventory only
+- `Spectre-Labs-Wolf-Pack` — inventory only
 
 ### Household Logistics and commerce
 
-| Repository | Intended role | Next useful move |
-|---|---|---|
-| `householdlogistics.us` | Website and commerce implementation | Keep preview and production separate; payment activation remains gated on provider verification and end-to-end tests. |
-| `HouseholdLogistics` | Business catalog, storefront notes, and product operations | Keep catalog data and storefront implementation clearly separated; document source of truth. |
-| `Household-Logistics-Development-` | R&D and development workspace | Convert approved experiments into scoped proposals; avoid duplicating the production website repo. |
-| `agent-commerce-analytics-template` | Commerce analytics app/template | Keep typed events, privacy-safe analytics, reproducible tests, and clear demo data. |
-| `workflows-starter-template` | Reusable workflow/web app starter | Treat as a template; pin dependencies and document clean setup and deployment. |
-| `eve-chat-template` | Chat/agent application template | Document architecture, environment variables, local setup, and adapter contracts. |
-| `gumroad` | Large Gumroad-related codebase or mirror; exact relationship unverified | Treat as upstream/source material until fork status, license, and intended use are verified. Do not bulk-edit. |
+- `agent-commerce-analytics-template` — inventory only
+- `C-Money` — inventory only
+- `Carriers` — inventory only
+- `CRM-custom-for-LLC` — inventory only
+- `Crypto-` — inventory only
+- `E-Commerce` — inventory only
+- `gumroad` — inventory only
+- `Household-Logistics` — inventory only
+- `Household-Logistics-Development-` — inventory only
+- `Household-Logistics-LLC` — inventory only
+- `HouseholdLogistics` — audited focus set
+- `Householdlogistics-LLC` — inventory only
+- `householdlogistics.us` — audited focus set
+- `lndhub` — inventory only
+- `Paypal` — inventory only
+- `Plaid` — inventory only
+- `Store-Code` — inventory only
+- `Stripe` — inventory only
 
-### Reference libraries, upstream projects, and open-source source material
+### Upstream, templates, and reference material
 
-These repositories appear to be substantial public codebases, SDKs, curated lists, or reference projects. Their presence under this account does **not** prove they are forks, that their licenses permit every intended use, or that local changes should be made. Treat them as upstream/reference material until checked.
+- `1password-claude-plugin` — inventory only
+- `AFFiNE` — inventory only
+- `astryx` — inventory only
+- `awesome-selfhosted` — inventory only
+- `chatgpt-codex-proxy` — inventory only
+- `continue` — inventory only
+- `eve-chat-template` — inventory only
+- `firecrawl` — inventory only
+- `folly` — inventory only
+- `freebuff` — inventory only
+- `last30days-skill` — inventory only
+- `Libraries` — inventory only
+- `MetaGPT` — inventory only
+- `muse-gadget-sdk` — inventory only
+- `openvino` — inventory only
+- `stitch-skills` — inventory only
+- `tarsier` — inventory only
+- `the-book-of-secret-knowledge` — inventory only
+- `VibeVoice` — inventory only
+- `workflows-starter-template` — inventory only
 
-| Repository | Initial classification | Safe contribution path |
-|---|---|---|
-| `the-book-of-secret-knowledge` | Curated knowledge/reference list | Propose narrowly scoped fixes upstream only after checking contribution rules and source links. |
-| `folly` | Large C++ library/source tree | Keep as upstream reference; contribute only a reproducible fix with tests and project-specific style compliance. |
-| `stitch-skills` | Skills/tooling source | Verify origin, license, and compatibility before integrating skills. |
-| `firecrawl` | Web crawling/search source project | Prefer documented integration or upstream issue/PR; never copy secrets or private data into examples. |
-| `continue` | AI coding assistant source project | Evaluate integrations and extension points; avoid maintaining a private fork without a clear reason. |
-| `awesome-selfhosted` | Curated self-hosted software list | Use as a discovery source; independently verify license, maintenance, and free-tier claims. |
-| `AFFiNE` | Large collaborative workspace application | Evaluate as an optional platform; don't modify its core mirror for unrelated projects. |
-| `Limitless-AI` | Large AI-related source tree; exact upstream status unverified | Audit origin, license, dependencies, and maintenance before reuse. |
-| `VibeVoice` | Voice/audio model or tooling source | Check model and code licenses separately, hardware needs, and deployment cost. |
-| `muse-gadget-sdk` | SDK source | Confirm API compatibility and license before adding it to MUSE. |
-| `MetaGPT` | Agent framework source | Evaluate only in an isolated sandbox with pinned dependencies and bounded credentials. |
-| `astryx` | Large source tree; role needs verification | Inspect metadata and license before assigning a product dependency. |
-| `openvino` | Large inference/runtime source tree | Treat as upstream; use documented releases and supported integrations rather than custom forks. |
-| `last30days-skill` | Research/search skill source | Verify data sources, terms, and reproducibility before use. |
+### Unclassified — inventory only; inspect before assigning a role
+
+- `2027---2029-Goals` — inventory only
+- `Backups` — inventory only
+- `Claudes-Playground` — inventory only
+- `Evolution-` — inventory only
+- `Fang` — inventory only
+- `FangedSpectre` — inventory only
+- `liminal-grid-heritage-relay` — inventory only
+- `liminal-grid-kaggle-experiment-001` — inventory only
+- `Link-` — inventory only
+- `MUSE` — inventory only
+- `Nyx-Limitless` — inventory only
+- `Social-Media-` — inventory only
+- `The-Matrix-Code` — inventory only
+- `Website-Shit` — inventory only
+
+## Portfolio findings from this pass
+
+- **119 repositories were returned** by paginated GitHub search for `user:FangedSpectre` on 2026-12-26. This is the current connector-visible inventory snapshot, not a permanent total.
+- **16 repositories received a root/README-level inspection** in this pass. This is not a full code, dependency, secret, or deployment audit.
+- Several major repositories already have substantial open-PR backlogs. Examples observed: `raven-core` (15), `Spectre-Labs-Apps` (17), and `householdlogistics.us` (20). Inspect and consolidate existing work before creating overlapping PRs.
+- The sampled branch lists for `raven-core`, `Raven-Space`, `Nyx`, `Project-AETHER`, and `Spectre-Labs-Apps` reported their branches as unprotected. Treat this as a control gap to review; no repository settings were changed.
+- Repository names such as `Stripe`, `Paypal`, `Plaid`, `firecrawl`, `AFFiNE`, and `openvino` do not establish whether a repository is an upstream fork, mirror, experiment, or production dependency. Verify origin, license, and intended use before touching them.
 
 ## Operating rules
 
-1. **No blind bulk edits.** A repository with a large upstream codebase is not an empty project shell.
-2. **One purpose per repository.** If two repos overlap, document which one owns the canonical implementation.
-3. **Branch before writing.** New work starts from the current default branch in a named feature branch.
-4. **Pull request before merge.** Keep changes reviewable, scoped, and reversible.
-5. **No duplicate PRs.** Inspect open PRs and branches before starting related work; improve an existing branch when appropriate.
-6. **Free-first.** Prefer permissive, maintained, self-hostable tools with no mandatory paid service. Record unavoidable hosting, compute, storage, or API costs.
-7. **License-first.** Public visibility is not a license. Verify code, asset, model-weight, and dataset licenses independently.
-8. **Evidence over claims.** A test is passing only when a run or local result proves it. A project is live only when its live endpoint is checked.
-9. **Secrets stay out of Git.** Use placeholders and secret managers; never commit API keys, tokens, customer data, or private exports.
-10. **Production stays gated.** Draft PRs and candidate branches do not authorize deployment, payment activation, secret rotation, or changes to live customer data.
+1. No blind bulk edits or mass dependency installation.
+2. One repository, one purpose, one focused change set at a time.
+3. Start from the current default branch; preserve existing branches and PRs.
+4. Inspect open PRs and branches before starting related work; improve an existing branch where appropriate.
+5. Free-first: no paid services, card-required trials, or new recurring costs without explicit approval.
+6. License-first: public visibility is not a license; check code, model, data, and asset terms separately.
+7. Secrets and customer data stay out of Git, logs, prompts, and reports.
+8. Draft PRs are review surfaces, not authorization to merge, deploy, change production, or activate payments.
+9. Report only tests actually run; distinguish FACT, REPORTED, INFERENCE, HYPOTHESIS, UNKNOWN, BLOCKED, and NOT TESTED.
+10. Raven verifies evidence and quarantines suspect claims; Raven has no command authority. Fang retains final approval.
 
-## Portfolio lifecycle
+## Lifecycle
 
 `DISCOVERED → CLASSIFIED → MAPPED → FOUNDATION → TESTED → REVIEWED → APPROVED → RELEASED`
 
-A repository can remain at any stage. Do not skip a stage to make the dashboard look complete.
+A repository may remain at any stage. Do not skip stages to make the atlas appear complete.
 
-## Immediate priorities
+## Next audit order
 
-1. Reconcile existing foundation/organization PRs across the studio repos; merge only after review and owner approval.
-2. Finish and verify the playable builds in `Raven-Space` and the catalog in `Spectre-Labs-Games`.
-3. Turn the best Nyx app concepts into independently tested MVPs in `Nyx-Space` / `Spectre-Labs-Apps`.
-4. Keep `raven-core`, `Nyx`, and `Project-AETHER` behind explicit security and production gates.
-5. Keep Household Logistics website, business catalog, and development work separated.
-6. Create upstream contributions only where we have a concrete bug, test, documentation correction, or feature that benefits the upstream project itself.
+1. Reconcile the existing PR queues in `raven-core`, `Raven`, `Raven-Space`, `Nyx`, and `The-Hive-Mind`.
+2. Review `Spectre-Labs-Apps` security and customer-money paths without activating checkout.
+3. Review `householdlogistics.us` preview/production boundaries and Bitcoin testnet/mainnet gates without changing live settings.
+4. Inspect the remaining 103 repositories by purpose, origin, license, branch state, dependencies, and activity.
+5. Add resources only where a verified gap exists; do not create a tool zoo.
